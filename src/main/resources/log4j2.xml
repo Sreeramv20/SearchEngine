@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE log4j:configuration>
+<!-- Status determines which *internal* log4j log messages are included. -->
+<Configuration status="WARN">
+	<Appenders>
+		<!-- We can make the console output more user-friendly if we want. -->
+		<Console name="Console" target="SYSTEM_OUT">
+			<PatternLayout pattern="%level: %m%throwable{short.message}%n">
+			</PatternLayout>
+		</Console>
+		<!-- We can still keep details in a file log for debugging. -->
+		<File name="Debug" fileName="debug.log" append="false">
+			<PatternLayout pattern="[%003sequenceNumber %level{WARN=WA, DEBUG=DE, ERROR=ER, TRACE=TR, INFO=IN, FATAL = FA}] %file:%line %thread - %message %throwable{3}%n">
+			</PatternLayout>
+		</File>
+	</Appenders>
+	<Loggers>
+		<!-- You can modify per-class logging levels if you want. -->
+		<!-- This is the configuration used by all other loggers. -->
+		<Logger name="edu.usfca.cs272.Driver" level="OFF" additivity="false">
+			<AppenderRef ref="Debug"/>
+		</Logger>
+		<Logger name="edu.usfca.cs272.MultiThreadedInvertedIndexBuilder" level="OFF" additivity="false">
+			<AppenderRef ref="Debug"/>
+		</Logger>
+		<Root level="OFF">
+			<AppenderRef ref="Console" level="OFF" />
+			<AppenderRef ref="Debug" level="OFF"  />
+		</Root>
+		
+	</Loggers>
+</Configuration>
